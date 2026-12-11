@@ -1,6 +1,6 @@
 /* ==========================================================================
    TOYO — MINIMALIST EDITORIAL & ON-DEMAND TECH DESIGN SYSTEM
-   White background, Bolt-inspired green, BBC-style hairline borders, 0px radius
+   White background, Bolt/Ramani green, BBC hairline borders, Ramani pill CTAs
    ========================================================================== */
 
 :root {
@@ -9,7 +9,7 @@
   --text-primary: #111111;
   --text-secondary: #525860;
   --text-muted: #767E87;
-  --brand-green: #287A3E;       /* Bolt & Ramani authoritative green */
+  --brand-green: #287A3E;
   --brand-green-hover: #1F6331;
   --brand-green-tint: #EEF6F0;
   --border-hairline: #DCDFE4;
@@ -67,20 +67,21 @@ textarea {
 }
 
 /* ==========================================================================
-   BUTTONS (Strict sharp rectangular geometry)
+   BUTTONS (Exact Ramani.io Pill CTAs)
    ========================================================================== */
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 15px 28px;
-  font-size: 0.9375rem;
+  padding: 15px 30px;
+  font-size: 0.96875rem;
   font-weight: 600;
   letter-spacing: -0.01em;
-  border-radius: 0;
-  border: 1px solid transparent;
+  border-radius: 9999px;
+  border: 1.5px solid transparent;
   cursor: pointer;
+  white-space: nowrap;
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
@@ -102,17 +103,18 @@ textarea {
 
 .btn-outline {
   background-color: var(--bg-white);
-  color: var(--text-primary);
-  border-color: var(--border-dark);
+  color: var(--brand-green);
+  border-color: var(--brand-green);
 }
 
 .btn-outline:hover {
-  background-color: var(--text-primary);
-  color: var(--bg-white);
+  background-color: var(--brand-green-tint);
+  color: var(--brand-green-hover);
+  border-color: var(--brand-green-hover);
 }
 
 .btn-sm {
-  padding: 10px 20px;
+  padding: 10px 22px;
   font-size: 0.875rem;
 }
 
@@ -150,11 +152,10 @@ textarea {
   color: var(--text-primary);
 }
 
-.brand-mark {
-  display: inline-block;
-  width: 12px;
-  height: 12px;
-  background-color: var(--brand-green);
+.brand-icon {
+  height: 28px;
+  width: auto;
+  object-fit: contain;
 }
 
 .desktop-nav {
@@ -300,7 +301,7 @@ textarea {
    ========================================================================== */
 
 .hero {
-  padding: 88px 0 96px;
+  padding: 96px 0 104px;
   border-bottom: 1px solid var(--border-hairline);
 }
 
@@ -309,25 +310,6 @@ textarea {
   grid-template-columns: 1.05fr 0.95fr;
   gap: 64px;
   align-items: center;
-}
-
-.launch-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 14px;
-  border: 1px solid var(--border-hairline);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--text-primary);
-  margin-bottom: 28px;
-}
-
-.status-dot {
-  width: 7px;
-  height: 7px;
-  background-color: var(--brand-green);
 }
 
 .hero h1 {
@@ -349,7 +331,9 @@ textarea {
 
 .hero-actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
   gap: 14px;
 }
 
@@ -556,7 +540,7 @@ textarea {
 }
 
 /* ==========================================================================
-   USE CASES GRID (ICONS8 READY)
+   USE CASES GRID (OPEN, LARGER PNG ICONS)
    ========================================================================== */
 
 .usecase-grid {
@@ -567,26 +551,19 @@ textarea {
 }
 
 .usecase-card {
-  padding: 40px 36px;
+  padding: 44px 36px;
   border-right: 1px solid var(--border-hairline);
   border-bottom: 1px solid var(--border-hairline);
   background-color: var(--bg-white);
 }
 
-.icon-box {
-  width: 48px;
-  height: 48px;
-  border: 1px solid var(--border-hairline);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.icon-wrap {
   margin-bottom: 24px;
-  background-color: var(--bg-subtle);
 }
 
 .feature-icon {
-  width: 24px;
-  height: 24px;
+  width: 48px;
+  height: 48px;
   object-fit: contain;
 }
 
@@ -908,6 +885,16 @@ textarea {
 
   .hero {
     padding: 56px 0 64px;
+  }
+
+  .hero-actions {
+    gap: 10px;
+  }
+
+  .hero-actions .btn {
+    flex: 1;
+    padding: 14px 16px;
+    font-size: 0.875rem;
   }
 
   .section-block {
