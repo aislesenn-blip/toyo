@@ -84,7 +84,7 @@
     <section class="hero">
       <div class="container hero-single">
         <div class="hero-content">
-          <h1 style="text-indent: 0; margin-left: -0.04em;">You already know how to request a ride with Uber and Bolt.</h1>
+          <h1>You already know how to request a ride with Uber and Bolt.</h1>
 
           <p class="hero-lead">
             Toyo brings that same experience to the things you need from any place you would normally take a ride to reach. Request items from nearby stores, markets, or anywhere in town, and a Toyo rider brings them to you.
@@ -240,7 +240,7 @@
       </div>
     </section>
 
-    <!-- Waitlist Section (Formspree) -->
+    <!-- Waitlist Section -->
     <section class="section-block" id="waitlist">
       <div class="container waitlist-grid">
         <div class="waitlist-info">
@@ -263,33 +263,36 @@
         </div>
 
         <div class="waitlist-form-wrap">
-          <!-- REPLACE YOUR_FORMSPREE_ID WITH YOUR ACTUAL FORMSPREE ENDPOINT ID -->
-          <form id="waitlistForm" action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST" class="waitlist-form" novalidate>
+          <form id="waitlistForm" method="POST" class="waitlist-form" novalidate>
+            <!-- Anti-spam honeypot field (hidden from real users) -->
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none !important">
+            <input type="hidden" name="_subject" value="New Toyo Waitlist Registration">
+
             <div class="form-group">
               <label for="fullName">Full name <span class="req">*</span></label>
-              <input type="text" id="fullName" name="full_name" placeholder="e.g. Gloria Michael" required autocomplete="name">
+              <input type="text" id="fullName" name="full_name" placeholder="e.g. Gloria Michael" required autocomplete="name" maxlength="100">
             </div>
 
             <div class="form-row">
               <div class="form-group">
                 <label for="phone">Phone number <span class="req">*</span></label>
-                <input type="tel" id="phone" name="phone" placeholder="e.g. +255 7XX XXX XXX" required autocomplete="tel">
+                <input type="tel" id="phone" name="phone" placeholder="e.g. +255 7XX XXX XXX" required autocomplete="tel" maxlength="30">
               </div>
 
               <div class="form-group">
                 <label for="email">Email address <span class="opt">(optional)</span></label>
-                <input type="email" id="email" name="email" placeholder="name@example.com" autocomplete="email">
+                <input type="email" id="email" name="email" placeholder="name@example.com" autocomplete="email" maxlength="120">
               </div>
             </div>
 
             <div class="form-group">
               <label for="location">Location (City, neighbourhood or area) <span class="req">*</span></label>
-              <input type="text" id="location" name="location" placeholder="e.g. Shanty Town, Moshi" required>
+              <input type="text" id="location" name="location" placeholder="e.g. Shanty Town, Moshi" required maxlength="120">
             </div>
 
             <div class="form-group">
               <label for="orderIntent">What would you like to request through Toyo? <span class="req">*</span></label>
-              <textarea id="orderIntent" name="order_intent" rows="3" placeholder="e.g. Market items, cooking gas, pharmacy supplies, or moving packages across town..." required></textarea>
+              <textarea id="orderIntent" name="order_intent" rows="3" placeholder="e.g. Market items, cooking gas, pharmacy supplies, or moving packages across town..." required maxlength="600"></textarea>
             </div>
 
             <div id="formFeedback" class="form-feedback" role="status" aria-live="polite"></div>
