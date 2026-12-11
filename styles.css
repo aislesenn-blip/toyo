@@ -297,7 +297,7 @@ textarea {
 }
 
 /* ==========================================================================
-   HERO SECTION (Original Size + Optical Alignment for Y and h)
+   HERO SECTION
    ========================================================================== */
 
 .hero {
@@ -324,7 +324,7 @@ textarea {
   color: var(--text-primary);
   margin-bottom: 28px;
   margin-left: 0;
-  text-indent: -0.06em;
+  text-indent: 0;
 }
 
 .hero-lead {
