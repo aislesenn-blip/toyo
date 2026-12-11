@@ -297,7 +297,7 @@ textarea {
 }
 
 /* ==========================================================================
-   HERO SECTION (Clean Full-Viewport with Balanced Typography)
+   HERO SECTION (Original Size + Optical Alignment for Y and h)
    ========================================================================== */
 
 .hero {
@@ -317,26 +317,22 @@ textarea {
 }
 
 .hero h1 {
-  font-size: clamp(2.15rem, 4.8vw, 3.85rem);
+  font-size: clamp(2.5rem, 5vw, 4rem);
   font-weight: 700;
-  line-height: 1.12;
+  line-height: 1.06;
   letter-spacing: -0.03em;
   color: var(--text-primary);
-  margin-bottom: 24px;
-  margin-left: 0 !important;
-  text-indent: 0 !important;
-  text-wrap: balance;
+  margin-bottom: 28px;
+  margin-left: 0;
+  text-indent: -0.06em;
 }
 
 .hero-lead {
-  font-size: 1.125rem;
+  font-size: 1.1875rem;
   line-height: 1.65;
   color: var(--text-secondary);
   max-width: 600px;
   margin-bottom: 40px;
-  text-align: justify;
-  text-align-last: left;
-  hyphens: none;
 }
 
 .hero-actions {
@@ -432,7 +428,6 @@ textarea {
   letter-spacing: -0.025em;
   color: var(--text-primary);
   margin-bottom: 18px;
-  text-wrap: balance;
 }
 
 .section-intro {
@@ -539,7 +534,6 @@ textarea {
   line-height: 1.15;
   color: var(--text-primary);
   margin-bottom: 48px;
-  text-wrap: balance;
 }
 
 .manifesto-quote span {
@@ -790,13 +784,8 @@ textarea {
     padding: 48px 0;
   }
 
-  .hero h1 {
-    font-size: 2.05rem;
-    line-height: 1.15;
-  }
-
   .hero-lead {
-    font-size: 1.03125rem;
+    font-size: 1.0625rem;
   }
 
   .hero-actions {
