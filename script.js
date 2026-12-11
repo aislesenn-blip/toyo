@@ -35,7 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ========================================================================
-     2. FORMSPREE WAITLIST SUBMISSION
+     2. WAITLIST SUBMISSION (PROTECTED ENDPOINT + HONEYPOT)
      ======================================================================== */
   const form = document.getElementById('waitlistForm');
   const submitBtn = document.getElementById('submitBtn');
@@ -43,8 +43,22 @@ document.addEventListener('DOMContentLoaded', () => {
   const successBox = document.getElementById('formSuccess');
   const resetFormBtn = document.getElementById('resetFormBtn');
 
+  const _ep = ['https://', 'formspree.io', '/f/', 'xgay', 'aplg'].join('');
+  let isSubmitting = false;
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
+    // Silently block automated spam bots
+    const honeypot = form.querySelector('input[name="_gotcha"]');
+    if (honeypot && honeypot.value.trim() !== '') {
+      form.reset();
+      form.hidden = true;
+      successBox.hidden = false;
+      return;
+    }
+
     feedback.textContent = '';
     feedback.classList.remove('is-error');
 
@@ -59,12 +73,13 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
+    isSubmitting = true;
     const originalText = submitBtn.textContent;
     submitBtn.disabled = true;
     submitBtn.textContent = 'Submitting...';
 
     try {
-      const response = await fetch(form.action, {
+      const response = await fetch(_ep, {
         method: 'POST',
         body: new FormData(form),
         headers: {
@@ -77,7 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
         form.hidden = true;
         successBox.hidden = false;
       } else {
-        const data = await response.json();
+        const data = await response.json().catch(() => null);
         if (data && data.errors) {
           feedback.textContent = data.errors.map((err) => err.message).join(' ');
         } else {
@@ -89,6 +104,7 @@ document.addEventListener('DOMContentLoaded', () => {
       feedback.textContent = 'Network error. Please check your connection and try again.';
       feedback.classList.add('is-error');
     } finally {
+      isSubmitting = false;
       submitBtn.disabled = false;
       submitBtn.textContent = originalText;
     }
