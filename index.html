@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Toyo — On-Demand Movement of Everyday Goods</title>
-  <meta name="description" content="If you can get a ride with Uber or Bolt, why not anything else? Toyo connects you with nearby riders to move everyday goods from local shops, markets, or any pickup point straight to your door. Launching in Moshi, Tanzania — February 20, 2027.">
+  <title>Toyo | Request Your Things Just as You Request Rides</title>
+  <meta name="description" content="You already know how to request a ride with Uber and Bolt. Toyo brings the same experience to the things you need from places you would normally take a ride to reach. Launching in Moshi in late February 2027.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -35,7 +35,7 @@
     </div>
   </header>
 
-  <!-- Mobile Navigation Drawer (Ramani.io Inspired) -->
+  <!-- Mobile Navigation Drawer -->
   <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
     <div class="drawer-header">
       <a href="#" class="brand-logo">
@@ -50,24 +50,24 @@
 
     <div class="drawer-body">
       <div class="drawer-group">
-        <p class="drawer-label">Platform</p>
+        <p class="drawer-label">Toyo</p>
         <div class="drawer-links">
           <a href="#problem" class="drawer-link">Why Toyo</a>
           <a href="#how-it-works" class="drawer-link">How it works</a>
-          <a href="#use-cases" class="drawer-link">Everyday use cases</a>
+          <a href="#use-cases" class="drawer-link">Everyday uses</a>
         </div>
       </div>
 
       <div class="drawer-group">
-        <p class="drawer-label">Rollout</p>
+        <p class="drawer-label">Launch</p>
         <div class="drawer-links">
           <a href="#launch" class="drawer-link">
             <span>Moshi Municipality</span>
-            <span class="drawer-meta">Feb 20, 2027</span>
+            <span class="drawer-meta">Late Feb 2027</span>
           </a>
           <a href="#waitlist" class="drawer-link">
             <span>Other Cities</span>
-            <span class="drawer-meta">Expanding next</span>
+            <span class="drawer-meta">Coming next</span>
           </a>
         </div>
       </div>
@@ -82,12 +82,12 @@
 
     <!-- Hero Section -->
     <section class="hero">
-      <div class="container hero-grid">
+      <div class="container hero-single">
         <div class="hero-content">
-          <h1>If you can get a ride with Uber or Bolt, why not anything else?</h1>
+          <h1>You already know how to request a ride with Uber and Bolt.</h1>
 
           <p class="hero-lead">
-            Uber and Bolt move you from Point A to Point B. Toyo brings that same on-demand convenience to everyday goods&mdash;connecting you with nearby riders to move items from local shops, markets, or any pickup location straight to you.
+            Toyo brings that same experience to the things you need from any place you would normally take a ride to reach. Request items from nearby stores, markets, or anywhere in town, and a Toyo rider brings them to you.
           </p>
 
           <div class="hero-actions">
@@ -95,88 +95,27 @@
             <a href="#how-it-works" class="btn btn-outline">See how it works</a>
           </div>
         </div>
-
-        <!-- Minimalist Architectural Map Visual -->
-        <div class="hero-visual" aria-hidden="true">
-          <div class="map-frame">
-            <div class="map-topbar">
-              <span class="map-coord">MOSHI MUNICIPALITY &bull; 3.3500&deg; S, 37.3333&deg; E</span>
-              <span class="map-radius">15 KM RADIUS</span>
-            </div>
-
-            <div class="map-canvas">
-              <svg viewBox="0 0 480 340" fill="none" xmlns="http://www.w3.org/2000/svg" class="map-svg">
-                <!-- Architectural Street Grid -->
-                <path d="M0 68H480M0 136H480M0 204H480M0 272H480" stroke="#E5E7EB" stroke-width="1"/>
-                <path d="M80 0V340M160 0V340M240 0V340M320 0V340M400 0V340" stroke="#E5E7EB" stroke-width="1"/>
-                <!-- Secondary Diagonal Roads -->
-                <path d="M40 340L190 0M280 340L440 0" stroke="#EFEFEF" stroke-width="1"/>
-                <!-- 15km Coverage Boundary -->
-                <rect x="36" y="30" width="408" height="280" stroke="#D1D5DB" stroke-width="1" stroke-dasharray="4 4"/>
-                <!-- Active Delivery Route Line -->
-                <path d="M108 242L160 242L160 136L320 136L320 96L372 96" stroke="#287A3E" stroke-width="2.5"/>
-                <!-- Origin Node (Point A) -->
-                <rect x="100" y="234" width="16" height="16" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
-                <rect x="105" y="239" width="6" height="6" fill="#111111"/>
-                <!-- Active Rider Node -->
-                <rect x="233" y="129" width="14" height="14" fill="#287A3E"/>
-                <!-- Destination Node (Point B) -->
-                <rect x="364" y="88" width="16" height="16" fill="#287A3E" stroke="#287A3E" stroke-width="2"/>
-                <rect x="369" y="93" width="6" height="6" fill="#FFFFFF"/>
-              </svg>
-
-              <div class="map-label map-label-a">
-                <span class="node-code">POINT A</span>
-                <span class="node-text">Local Market, Shop, or Pickup</span>
-              </div>
-
-              <div class="map-label map-label-rider">
-                <span class="node-text">Toyo Rider &rarr; En route</span>
-              </div>
-
-              <div class="map-label map-label-b">
-                <span class="node-code">POINT B</span>
-                <span class="node-text">Your Home or Office</span>
-              </div>
-            </div>
-
-            <div class="map-footer">
-              <div class="map-stat">
-                <span class="stat-label">DISPATCH</span>
-                <span class="stat-value">On-demand riders</span>
-              </div>
-              <div class="map-stat">
-                <span class="stat-label">COVERAGE</span>
-                <span class="stat-value">Up to 15 km</span>
-              </div>
-              <div class="map-stat">
-                <span class="stat-label">SCOPE</span>
-                <span class="stat-value">Any everyday item</span>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
-    <!-- Positioning Strip (BBC-style thin hairline grid) -->
+    <!-- Positioning Strip -->
     <section class="positioning-strip">
       <div class="container">
         <div class="strip-grid">
           <div class="strip-item">
             <span class="item-index">01</span>
-            <h3>Beyond Food Delivery</h3>
-            <p>Toyo is not limited to restaurants or online supermarkets. It is on-demand infrastructure for moving everyday goods across town.</p>
+            <h3>Not Just Food</h3>
+            <p>Toyo is not a restaurant or grocery app. Use it for anything you need from any shop, market, or place around town.</p>
           </div>
           <div class="strip-item">
             <span class="item-index">02</span>
-            <h3>No Unnecessary Trips</h3>
-            <p>Stop paying for transport or wasting hours just to collect an item from a shop or market a few kilometres away.</p>
+            <h3>Skip the Trip</h3>
+            <p>If a shop or market is too far to walk, you do not have to pay for transport there and back just to pick up what you need.</p>
           </div>
           <div class="strip-item">
             <span class="item-index">03</span>
-            <h3>Connected to Local Riders</h3>
-            <p>A short, direct experience modeled after ride-hailing&mdash;matching your request with nearby Toyo riders immediately.</p>
+            <h3>Riders Near You</h3>
+            <p>Just like requesting a ride, Toyo connects you straight to a nearby rider who picks up your items and brings them to you.</p>
           </div>
         </div>
       </div>
@@ -186,10 +125,10 @@
     <section class="section-block" id="problem">
       <div class="container">
         <div class="section-header">
-          <p class="section-kicker">THE PROBLEM WE SOLVE</p>
-          <h2>Getting a ride is effortless. Getting everyday items delivered should be too.</h2>
+          <p class="section-kicker">WHY TOYO</p>
+          <h2>Why take a ride just to go pick something up?</h2>
           <p class="section-intro">
-            In Tanzania, hailing a ride takes seconds. Yet when you need something from a shop a kilometre away, groceries from the local market, or an item moved across town, you still have to leave what you are doing and travel there yourself. Toyo eliminates that friction.
+            When you need something from a shop or market you cannot walk to, you normally have to stop what you are doing, find transport, and go get it yourself. With Toyo, you stay where you are and send a rider instead.
           </p>
         </div>
 
@@ -197,44 +136,44 @@
           <!-- Card 1: Busy Professionals -->
           <article class="usecase-card">
             <div class="icon-wrap">
-              <img src="assets/icons/briefcase.png" alt="Busy professionals icon" class="feature-icon">
+              <img src="assets/icons/briefcase.png" alt="Busy professionals" class="feature-icon">
             </div>
-            <h3>Built for Busy Professionals</h3>
+            <h3>For Busy Professionals</h3>
             <p>
-              Stay focused at work, in meetings, or at home. Request essentials, supplies, or urgent errands without interrupting your day or stepping out into traffic.
+              Stay at your desk or in your meetings. Request what you need from across town without leaving work or wasting time in traffic.
             </p>
           </article>
 
           <!-- Card 2: Skip the Market -->
           <article class="usecase-card">
             <div class="icon-wrap">
-              <img src="assets/icons/market-basket.png" alt="Market groceries icon" class="feature-icon">
+              <img src="assets/icons/market-basket.png" alt="Market trip" class="feature-icon">
             </div>
             <h3>No More Trips to the Market</h3>
             <p>
-              You no longer have to commute to the local market just to restock your kitchen. Request fresh produce, groceries, and household staples straight to your doorstep.
+              You do not have to travel to the local market just to buy fresh produce or home supplies. Request what you need and have a rider bring it home.
             </p>
           </article>
 
-          <!-- Card 3: Point-to-Point Movement -->
+          <!-- Card 3: Move Your Own Items -->
           <article class="usecase-card">
             <div class="icon-wrap">
-              <img src="assets/icons/route-box.png" alt="Point to point delivery icon" class="feature-icon">
+              <img src="assets/icons/route-box.png" alt="Move your items" class="feature-icon">
             </div>
-            <h3>Move Your Items from A to B</h3>
+            <h3>Move Your Things from A to B</h3>
             <p>
-              Need to send or retrieve your own items between two locations? Book a Toyo rider the exact same way you book a ride&mdash;except it is your package moving, not you.
+              Need to send or pick up your own items between two places? Request a Toyo rider the same way you request a ride, except your items take the trip.
             </p>
           </article>
 
-          <!-- Card 4: Distant Shops & Essentials -->
+          <!-- Card 4: Any Shop Across Town -->
           <article class="usecase-card">
             <div class="icon-wrap">
-              <img src="assets/icons/store-pin.png" alt="Local store pickup icon" class="feature-icon">
+              <img src="assets/icons/store-pin.png" alt="Local store pickup" class="feature-icon">
             </div>
-            <h3>Reach Any Shop Within 15 km</h3>
+            <h3>Any Shop You Would Take a Ride To</h3>
             <p>
-              Need cooking gas, pharmacy essentials, or goods from a specific store that would normally require taking transport? Send a Toyo rider to pick it up for you.
+              Cooking gas, pharmacy items, or supplies from a specific store across town. Send a Toyo rider to pick it up instead of going yourself.
             </p>
           </article>
         </div>
@@ -245,36 +184,36 @@
     <section class="section-block section-tinted" id="how-it-works">
       <div class="container">
         <div class="section-header">
-          <p class="section-kicker">HOW TOYO WORKS</p>
-          <h2>As simple and direct as requesting a ride.</h2>
+          <p class="section-kicker">HOW IT WORKS</p>
+          <h2>Short and simple, just like requesting a ride.</h2>
           <p class="section-intro">
-            No complex catalogues or endless checkout menus. We designed Toyo around the familiar flow of Uber and Bolt so anyone can request a delivery in seconds.
+            No complicated menus. Open Toyo, say what you need, and let a nearby rider handle the trip.
           </p>
         </div>
 
         <div class="steps-grid">
           <div class="step-card">
             <div class="step-num">01</div>
-            <h3>Specify What You Need</h3>
-            <p>Open the Toyo app and select or describe the items you need from a shop, market, or pickup address.</p>
+            <h3>Say What You Need</h3>
+            <p>Open Toyo and tell us what you want picked up or bought.</p>
           </div>
 
           <div class="step-card">
             <div class="step-num">02</div>
-            <h3>Choose Pickup &amp; Drop-off</h3>
-            <p>Select the nearby store, market, or location and set where you want your goods delivered&mdash;up to 15 km away.</p>
+            <h3>Choose the Two Places</h3>
+            <p>Pick the store, market, or pickup location, then set where it should be brought.</p>
           </div>
 
           <div class="step-card">
             <div class="step-num">03</div>
             <h3>Connect with a Rider</h3>
-            <p>Confirm your request and get matched immediately with a nearby Toyo rider ready to fulfil it.</p>
+            <p>Your request goes straight to a nearby Toyo rider ready to make the trip.</p>
           </div>
 
           <div class="step-card">
             <div class="step-num">04</div>
-            <h3>Delivered to Your Door</h3>
-            <p>Your items move from Point A to Point B while you stay right where you are.</p>
+            <h3>Receive Your Things</h3>
+            <p>The rider brings your items straight to you while you stay right where you are.</p>
           </div>
         </div>
       </div>
@@ -283,42 +222,42 @@
     <!-- Brand Manifesto Band -->
     <section class="manifesto-band" id="launch">
       <div class="container manifesto-inner">
-        <p class="manifesto-quote">You move. Your things move. <span>That&rsquo;s Toyo.</span></p>
+        <p class="manifesto-quote">With Toyo, request your things from nearby stores or markets <span>just as you request rides.</span></p>
         <div class="manifesto-meta">
           <div class="meta-block">
-            <span class="meta-label">INITIAL LAUNCH MARKET</span>
+            <span class="meta-label">FIRST CITY</span>
             <span class="meta-value">Moshi Municipality, Tanzania</span>
           </div>
           <div class="meta-block">
-            <span class="meta-label">TARGET LAUNCH DATE</span>
-            <span class="meta-value">February 20, 2027</span>
+            <span class="meta-label">TARGET LAUNCH</span>
+            <span class="meta-value">Late February 2027</span>
           </div>
           <div class="meta-block">
-            <span class="meta-label">SERVICE RADIUS</span>
-            <span class="meta-value">Up to 15 Kilometres</span>
+            <span class="meta-label">HOW IT MOVES</span>
+            <span class="meta-value">Connected to nearby riders</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Pre-Launch Waitlist Section (Formspree) -->
+    <!-- Waitlist Section (Formspree) -->
     <section class="section-block" id="waitlist">
       <div class="container waitlist-grid">
         <div class="waitlist-info">
           <p class="section-kicker">EARLY ACCESS</p>
           <h2>Join the Toyo waitlist.</h2>
           <p class="waitlist-desc">
-            We are launching first in Moshi Municipality on <strong>February 20, 2027</strong> before expanding to additional cities. Register below to get priority access on launch day and help shape which stores, markets, and everyday items we prioritize first.
+            We are launching first in Moshi Municipality in <strong>late February 2027</strong> before expanding to other cities. Join the waitlist to get early access and tell us what you would like to request first.
           </p>
 
           <div class="waitlist-notes">
             <div class="note-row">
-              <span class="note-title">Priority Notification</span>
-              <span class="note-detail">Be the first to know when Toyo goes live in your neighbourhood.</span>
+              <span class="note-title">Early Access</span>
+              <span class="note-detail">Be the first to know when Toyo opens in your area.</span>
             </div>
             <div class="note-row">
-              <span class="note-title">Built Around Real Demand</span>
-              <span class="note-detail">Tell us what you actually want delivered so we onboard the right shops and riders.</span>
+              <span class="note-title">Tell Us What You Need</span>
+              <span class="note-detail">Share the shops, markets, and items you want to request on Toyo from day one.</span>
             </div>
           </div>
         </div>
@@ -328,7 +267,7 @@
           <form id="waitlistForm" action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST" class="waitlist-form" novalidate>
             <div class="form-group">
               <label for="fullName">Full name <span class="req">*</span></label>
-              <input type="text" id="fullName" name="full_name" placeholder="e.g. Neema Mushi" required autocomplete="name">
+              <input type="text" id="fullName" name="full_name" placeholder="e.g. Gloria Michael" required autocomplete="name">
             </div>
 
             <div class="form-row">
@@ -349,8 +288,8 @@
             </div>
 
             <div class="form-group">
-              <label for="orderIntent">What would you like to order or move through Toyo? <span class="req">*</span></label>
-              <textarea id="orderIntent" name="order_intent" rows="3" placeholder="e.g. Market groceries, cooking gas, pharmacy items, or moving packages across town..." required></textarea>
+              <label for="orderIntent">What would you like to request through Toyo? <span class="req">*</span></label>
+              <textarea id="orderIntent" name="order_intent" rows="3" placeholder="e.g. Market items, cooking gas, pharmacy supplies, or moving packages across town..." required></textarea>
             </div>
 
             <div id="formFeedback" class="form-feedback" role="status" aria-live="polite"></div>
@@ -360,7 +299,7 @@
             </button>
 
             <p class="form-disclaimer">
-              No spam. Your details are used strictly to plan coverage and notify you when Toyo launches in your area.
+              No spam. Your details are only used to notify you when Toyo launches in your area.
             </p>
           </form>
 
@@ -369,7 +308,7 @@
             <div class="success-badge">REGISTERED</div>
             <h3>You are on the Toyo waitlist.</h3>
             <p>
-              Thank you for signing up. We have recorded your location and delivery preferences, and we will notify you ahead of our February 20, 2027 launch in Moshi.
+              Thank you for signing up. We have saved your location and request preferences, and we will notify you ahead of our late February 2027 launch in Moshi.
             </p>
             <button type="button" id="resetFormBtn" class="btn btn-outline btn-sm">Register another person</button>
           </div>
@@ -387,7 +326,7 @@
           <img src="assets/logo.png" alt="Toyo" class="brand-icon">
           <span>TOYO</span>
         </a>
-        <p class="footer-tagline">The convenience of Uber and Bolt, extended to the things you need.</p>
+        <p class="footer-tagline">Request your things from nearby stores or markets just as you request rides.</p>
       </div>
 
       <div class="footer-links">
@@ -399,7 +338,7 @@
     </div>
 
     <div class="container footer-bottom">
-      <p>&copy; 2026&ndash;2027 Toyo. All rights reserved.</p>
+      <p>&copy; 2026 Toyo. All rights reserved.</p>
       <p>Moshi Municipality, Tanzania</p>
     </div>
   </footer>
