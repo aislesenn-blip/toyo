@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TOYO DESIGN SYSTEM
+   TOYO DESIGN SYSTEM + MOTION
    White background, Bolt/Ramani green, BBC hairline borders, Ramani pill CTAs
    ========================================================================== */
 
@@ -17,6 +17,7 @@
   --error-red: #B91C1C;
   --container-max: 1180px;
   --header-height: 72px;
+  --ease-uber: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Reset */
@@ -40,6 +41,7 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
 
 a {
@@ -67,6 +69,86 @@ textarea {
 }
 
 /* ==========================================================================
+   ANIMATIONS & MOTION SYSTEM
+   ========================================================================== */
+
+/* Hairline Scroll Progress Bar */
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: 0%;
+  background-color: var(--brand-green);
+  transition: width 0.08s linear;
+  pointer-events: none;
+}
+
+/* Uber-style Clean Typing Cursor */
+.typing-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  background-color: var(--brand-green);
+  margin-left: 3px;
+  vertical-align: -0.12em;
+  animation: cursorBlink 0.75s step-end infinite;
+  transition: opacity 0.35s ease;
+}
+
+.typing-cursor.is-done {
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Bidirectional Scroll Reveal (Fade In & Fade Out) */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s var(--ease-uber), transform 0.65s var(--ease-uber);
+  will-change: opacity, transform;
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hero Staggered Entrance */
+.hero-content > * {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: heroRise 0.7s var(--ease-uber) forwards;
+}
+
+.hero-content > *:nth-child(1) { animation-delay: 0.12s; }
+.hero-content > *:nth-child(2) { animation-delay: 0.24s; }
+.hero-content > *:nth-child(3) { animation-delay: 0.36s; }
+
+@keyframes heroRise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Respect user reduced motion settings */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-item,
+  .hero-content > * {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
    BUTTONS (Exact Ramani.io Pill CTAs)
    ========================================================================== */
 
@@ -82,7 +164,11 @@ textarea {
   border: 1.5px solid transparent;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s var(--ease-uber);
+}
+
+.btn:active {
+  transform: scale(0.97);
 }
 
 .btn-primary {
@@ -130,7 +216,8 @@ textarea {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: var(--bg-white);
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border-hairline);
   height: var(--header-height);
 }
@@ -205,7 +292,7 @@ textarea {
   display: flex;
   flex-direction: column;
   transform: translateX(100%);
-  transition: transform 0.25s ease;
+  transition: transform 0.28s var(--ease-uber);
   visibility: hidden;
 }
 
@@ -452,6 +539,11 @@ textarea {
   border-right: 1px solid var(--border-hairline);
   border-bottom: 1px solid var(--border-hairline);
   background-color: var(--bg-white);
+  transition: background-color 0.25s ease;
+}
+
+.usecase-card:hover {
+  background-color: #FAFAFA;
 }
 
 .icon-wrap {
@@ -462,6 +554,11 @@ textarea {
   width: 48px;
   height: 48px;
   object-fit: contain;
+  transition: transform 0.3s var(--ease-uber);
+}
+
+.usecase-card:hover .feature-icon {
+  transform: translateY(-3px);
 }
 
 .usecase-card h3 {
