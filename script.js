@@ -58,6 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
     '.section-header',
     '.usecase-card',
     '.step-card',
+    '.app-preview-card',
     '.manifesto-quote',
     '.meta-block',
     '.waitlist-info',
@@ -69,13 +70,13 @@ document.addEventListener('DOMContentLoaded', () => {
   revealElements.forEach((el) => {
     el.classList.add('reveal-item');
 
-    // Add subtle stagger for sibling grid cards
     const parent = el.parentElement;
     if (
       parent &&
       (parent.classList.contains('strip-grid') ||
         parent.classList.contains('usecase-grid') ||
         parent.classList.contains('steps-grid') ||
+        parent.classList.contains('app-preview-grid') ||
         parent.classList.contains('manifesto-meta'))
     ) {
       const siblings = Array.from(parent.children);
@@ -142,15 +143,17 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ========================================================================
-     5. WAITLIST SUBMISSION (PROTECTED ENDPOINT + HONEYPOT)
+     5. WAITLIST SUBMISSION (DIRECT TO SUPABASE + HONEYPOT)
      ======================================================================== */
+  const SUPABASE_URL = 'https://mbxdnakpqjfccqkrhtlt.supabase.co';
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_oSz0fsWefm0BPSjPuUik0A_BJ1xD2BJ';
+
   const form = document.getElementById('waitlistForm');
   const submitBtn = document.getElementById('submitBtn');
   const feedback = document.getElementById('formFeedback');
   const successBox = document.getElementById('formSuccess');
   const resetFormBtn = document.getElementById('resetFormBtn');
 
-  const _ep = ['https://', 'formspree.io', '/f/', 'xgay', 'aplg'].join('');
   let isSubmitting = false;
 
   form.addEventListener('submit', async (e) => {
@@ -170,6 +173,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const fullName = form.full_name.value.trim();
     const phone = form.phone.value.trim();
+    const email = form.email.value.trim() || null;
     const location = form.location.value.trim();
     const orderIntent = form.order_intent.value.trim();
 
@@ -185,12 +189,20 @@ document.addEventListener('DOMContentLoaded', () => {
     submitBtn.textContent = 'Submitting...';
 
     try {
-      const response = await fetch(_ep, {
+      const response = await fetch(`${SUPABASE_URL}/rest/v1/waitlist`, {
         method: 'POST',
-        body: new FormData(form),
         headers: {
-          Accept: 'application/json',
+          apikey: SUPABASE_PUBLISHABLE_KEY,
+          'Content-Type': 'application/json',
+          Prefer: 'return=minimal',
         },
+        body: JSON.stringify({
+          full_name: fullName,
+          phone: phone,
+          email: email,
+          location: location,
+          order_intent: orderIntent,
+        }),
       });
 
       if (response.ok) {
@@ -198,12 +210,7 @@ document.addEventListener('DOMContentLoaded', () => {
         form.hidden = true;
         successBox.hidden = false;
       } else {
-        const data = await response.json().catch(() => null);
-        if (data && data.errors) {
-          feedback.textContent = data.errors.map((err) => err.message).join(' ');
-        } else {
-          feedback.textContent = 'Something went wrong. Please check your details and try again.';
-        }
+        feedback.textContent = 'Something went wrong. Please check your details and try again.';
         feedback.classList.add('is-error');
       }
     } catch (error) {
