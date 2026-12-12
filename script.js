@@ -1,6 +1,113 @@
 document.addEventListener('DOMContentLoaded', () => {
   /* ========================================================================
-     1. MOBILE DRAWER NAVIGATION
+     1. UBER-STYLE HEADER LOGO TYPING EFFECT ("TOYO")
+     ======================================================================== */
+  const headerBrandText = document.querySelector('.site-header .brand-logo span');
+  if (headerBrandText) {
+    const word = headerBrandText.textContent.trim();
+    headerBrandText.textContent = '';
+
+    const cursor = document.createElement('span');
+    cursor.className = 'typing-cursor';
+    cursor.setAttribute('aria-hidden', 'true');
+    headerBrandText.parentElement.appendChild(cursor);
+
+    let index = 0;
+    const typeNext = () => {
+      if (index < word.length) {
+        headerBrandText.textContent += word.charAt(index);
+        index += 1;
+        setTimeout(typeNext, 110);
+      } else {
+        setTimeout(() => {
+          cursor.classList.add('is-done');
+          setTimeout(() => cursor.remove(), 400);
+        }, 700);
+      }
+    };
+
+    setTimeout(typeNext, 220);
+  }
+
+  /* ========================================================================
+     2. HAIRLINE SCROLL PROGRESS BAR
+     ======================================================================== */
+  const siteHeader = document.querySelector('.site-header');
+  if (siteHeader) {
+    const progressBar = document.createElement('div');
+    progressBar.className = 'scroll-progress';
+    progressBar.setAttribute('aria-hidden', 'true');
+    siteHeader.appendChild(progressBar);
+
+    const updateProgress = () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+    };
+
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+  }
+
+  /* ========================================================================
+     3. BIDIRECTIONAL FADE-IN & FADE-OUT ON SCROLL (DOWN & UP)
+     ======================================================================== */
+  const revealSelectors = [
+    '.strip-item',
+    '.section-header',
+    '.usecase-card',
+    '.step-card',
+    '.manifesto-quote',
+    '.meta-block',
+    '.waitlist-info',
+    '.waitlist-form-wrap',
+  ];
+
+  const revealElements = document.querySelectorAll(revealSelectors.join(', '));
+
+  revealElements.forEach((el) => {
+    el.classList.add('reveal-item');
+
+    // Add subtle stagger for sibling grid cards
+    const parent = el.parentElement;
+    if (
+      parent &&
+      (parent.classList.contains('strip-grid') ||
+        parent.classList.contains('usecase-grid') ||
+        parent.classList.contains('steps-grid') ||
+        parent.classList.contains('manifesto-meta'))
+    ) {
+      const siblings = Array.from(parent.children);
+      const pos = siblings.indexOf(el);
+      el.style.transitionDelay = `${pos * 75}ms`;
+    }
+  });
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          } else {
+            entry.target.classList.remove('is-visible');
+          }
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: '0px 0px -40px 0px',
+      }
+    );
+
+    revealElements.forEach((el) => observer.observe(el));
+  } else {
+    revealElements.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  /* ========================================================================
+     4. MOBILE DRAWER NAVIGATION
      ======================================================================== */
   const menuToggle = document.getElementById('menuToggle');
   const drawerClose = document.getElementById('drawerClose');
@@ -35,7 +142,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ========================================================================
-     2. WAITLIST SUBMISSION (PROTECTED ENDPOINT + HONEYPOT)
+     5. WAITLIST SUBMISSION (PROTECTED ENDPOINT + HONEYPOT)
      ======================================================================== */
   const form = document.getElementById('waitlistForm');
   const submitBtn = document.getElementById('submitBtn');
@@ -50,7 +157,6 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
     if (isSubmitting) return;
 
-    // Silently block automated spam bots
     const honeypot = form.querySelector('input[name="_gotcha"]');
     if (honeypot && honeypot.value.trim() !== '') {
       form.reset();
